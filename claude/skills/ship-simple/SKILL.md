@@ -17,7 +17,8 @@ For questions or planning, just answer. Never start a T3 workflow.
    - The PR is open, ready for review, targets the intended base and is mergeable under repository rules.
    - Independent review and all CI jobs passed for the current head.
    - All review comments are addressed, no unresolved threads or change requests remain, and all required approvals are in place.
+   - If the repository requires a minimum number of approvals, the current head has at least that many qualifying approvals (including any required code-owner review). Check this on the PR itself, for example a review decision of `APPROVED` rather than `REVIEW_REQUIRED`. A "mergeable" state or passing checks do not prove it, because your account may be able to bypass the rule.
 
-   While waiting for required reviews, follow the watch procedure in step 4. Use the repository's permitted merge method with the reviewed head SHA as a precondition. Never override protections. If the head changes, repeat review and CI. Verify the merge on the PR before reporting success.
+   While waiting for required reviews, follow the watch procedure in step 4. Use the repository's permitted merge method with the reviewed head SHA as a precondition. Never override protections. Never merge if the merge would only succeed by bypassing branch protection or a ruleset, even when GitHub would let your account do it without asking; report the missing approvals instead. If the head changes, repeat review and CI. Verify the merge on the PR before reporting success.
 
 Report the PR, tests, actual CI outcome and verified merge status or blocker. Distinguish absent checks from passing checks. Stop watching at handoff. Do not deploy.
