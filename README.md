@@ -6,6 +6,8 @@ Versioned skills for Claude Code and Codex. Each folder under a client's `skills
 
 Ship Simple works in a regular T3 Code chat with GitHub PR tools and access to the Astra 6.3 Extra High reviewer. It opens a draft PR, requests independent review, follows CI and merges when the checks and repository rules allow. Ask it to stop at the PR if you want to merge manually. It does not deploy.
 
+Its reviewer follows [Diff Review](codex/skills/diff-review/SKILL.md), a read-only rubric adapted from picp's diff reviewer. It returns `pass`, `revise` or `escalate` with findings ranked by severity and confidence. Diff Review ships in the same plugin and can also be invoked on its own: `/ai-skills:diff-review` in Claude Code (`/diff-review` when linked locally) or `$diff-review` in Codex, followed by a PR, a diff or nothing to review the current branch.
+
 ### Install from GitHub
 
 Choose one method per client to avoid duplicate skills. Both versions require explicit invocation. Start a new session after installation.
@@ -38,17 +40,17 @@ Invoke `$ship-simple` followed by your request. See [Codex plugin packaging](htt
 
 The standalone Claude skill uses `/ship-simple`.
 
-From the repository root, run either or both commands on a fresh installation. If you already have a folder or symlink named `ship-simple`, back it up before replacing it.
+From the repository root, run either or both commands on a fresh installation. If you already have a folder or symlink named `ship-simple` or `diff-review`, back it up before replacing it.
 
 ```sh
-mkdir -p ~/.claude/skills && ln -s "$PWD/claude/skills/ship-simple" ~/.claude/skills/
-mkdir -p ~/.codex/skills && ln -s "$PWD/codex/skills/ship-simple" ~/.codex/skills/
+mkdir -p ~/.claude/skills && ln -s "$PWD"/claude/skills/{ship-simple,diff-review} ~/.claude/skills/
+mkdir -p ~/.codex/skills && ln -s "$PWD"/codex/skills/{ship-simple,diff-review} ~/.codex/skills/
 ```
 
 The links follow updates to this checkout.
 
 ### Update Ship Simple
 
-Edit the [Codex source](codex/skills/ship-simple/SKILL.md), then run `make claude` and commit both versions together. The Makefile adds Claude's manual invocation setting. Codex stores its equivalent in [openai.yaml](codex/skills/ship-simple/agents/openai.yaml).
+Edit the Codex sources of [Ship Simple](codex/skills/ship-simple/SKILL.md) or [Diff Review](codex/skills/diff-review/SKILL.md), then run `make claude` and commit both versions together. The Makefile adds Claude's manual invocation setting. Codex stores its equivalent in [openai.yaml](codex/skills/ship-simple/agents/openai.yaml).
 
 For a plugin update, bump the version in both [Claude](claude/.claude-plugin/plugin.json) and [Codex](codex/.codex-plugin/plugin.json) manifests.
