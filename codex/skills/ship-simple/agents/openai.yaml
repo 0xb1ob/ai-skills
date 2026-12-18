@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ship Simple"
+  short_description: "Draft a PR, get independent review and follow CI"
+policy:
+  allow_implicit_invocation: false
