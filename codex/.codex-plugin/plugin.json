@@ -1,0 +1,7 @@
+{
+  "name": "ai-skills",
+  "version": "1.0.0",
+  "author": { "name": "0xb1ob" },
+  "skills": "./skills/",
+  "description": "Personal T3 Code skills including Ship Simple."
+}

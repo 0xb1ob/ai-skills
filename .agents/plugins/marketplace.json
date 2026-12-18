@@ -1,0 +1,12 @@
+{
+  "name": "0xb1ob-skills",
+  "interface": { "displayName": "0xb1ob Skills" },
+  "plugins": [
+    {
+      "name": "ai-skills",
+      "source": { "source": "local", "path": "./codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}

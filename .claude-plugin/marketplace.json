@@ -1,0 +1,8 @@
+{
+  "name": "0xb1ob-skills",
+  "owner": { "name": "0xb1ob" },
+  "metadata": { "description": "Personal skills for T3 Code." },
+  "plugins": [
+    { "name": "ai-skills", "source": "./claude", "description": "Personal T3 Code skills including Ship Simple." }
+  ]
+}
