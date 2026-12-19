@@ -10,7 +10,7 @@ Its reviewer follows [Diff Review](codex/skills/diff-review/SKILL.md), a read-on
 
 ### Install from GitHub
 
-Choose one method per client to avoid duplicate skills. Both versions require explicit invocation. Start a new session after installation.
+Choose one method per client to avoid duplicate skills. Start a new session after installation.
 
 #### Claude Code CLI
 
@@ -19,7 +19,7 @@ claude plugin marketplace add 0xb1ob/ai-skills
 claude plugin install ai-skills@0xb1ob-skills
 ```
 
-Alternatively, inside Claude Code run `/plugin install ai-skills --marketplace 0xb1ob/ai-skills`. Invoke the plugin skill with `/ai-skills:ship-simple` followed by your request. See [Claude Code marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace).
+Alternatively, inside Claude Code run `/plugin install ai-skills --marketplace 0xb1ob/ai-skills`. Ask for Ship Simple by name in your request, or invoke `/ai-skills:ship-simple` followed by your request. See [Claude Code marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace).
 
 #### Codex CLI
 
@@ -34,7 +34,7 @@ To install only Ship Simple, use the [built-in skill installer](https://develope
 $skill-installer install https://github.com/0xb1ob/ai-skills/tree/main/codex/skills/ship-simple
 ```
 
-Invoke `$ship-simple` followed by your request. See [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins).
+Ask for Ship Simple by name in your request, or invoke `$ship-simple` followed by your request. See [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins).
 
 ### Optional local development links
 
@@ -51,6 +51,6 @@ The links follow updates to this checkout.
 
 ### Update Ship Simple
 
-Edit the Codex sources of [Ship Simple](codex/skills/ship-simple/SKILL.md) or [Diff Review](codex/skills/diff-review/SKILL.md), then run `make claude` and commit both versions together. The Makefile adds Claude's manual invocation setting. Codex stores its equivalent in [openai.yaml](codex/skills/ship-simple/agents/openai.yaml).
+Edit the Codex sources of [Ship Simple](codex/skills/ship-simple/SKILL.md) or [Diff Review](codex/skills/diff-review/SKILL.md), then run `make claude` and commit both versions together. Codex stores its invocation policy in [openai.yaml](codex/skills/ship-simple/agents/openai.yaml).
 
 For a plugin update, bump the version in both [Claude](claude/.claude-plugin/plugin.json) and [Codex](codex/.codex-plugin/plugin.json) manifests.

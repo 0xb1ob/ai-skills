@@ -1,6 +1,6 @@
 ---
 name: ship-simple
-description: Ship an explicitly requested change in a regular T3 chat with a draft PR, independent review, CI follow-up and automatic merge when permitted. Skip questions and planning requests.
+description: Ship an explicitly requested change in a regular T3 chat with a draft PR, independent review, CI follow-up and automatic merge when permitted. Use when the user asks for Ship Simple by name. Skip questions and planning requests.
 ---
 
 For questions or planning, just answer. Never start a T3 workflow.
