@@ -4,7 +4,7 @@ Versioned skills for Claude Code and Codex. Each folder under a client's `skills
 
 ## Ship Simple
 
-Ship Simple works in a regular T3 Code chat with GitHub PR tools and access to the Astra 6.3 Extra High reviewer. It opens a draft PR, requests independent review, follows CI and merges when the checks and repository rules allow. After an independent pass, it may skip re-review only for a tiny, clearly non-behavioral follow-up such as a typo fix, and records why. Ask it to stop at the PR if you want to merge manually. It does not deploy.
+Ship Simple works in a regular T3 Code chat with GitHub PR tools and access to the Astra 6.3 High reviewer. It opens a draft PR, requests independent review, follows CI and merges when the checks and repository rules allow. After an independent pass, it may skip re-review only for a tiny, clearly non-behavioral follow-up such as a typo fix, and records why. Ask it to stop at the PR if you want to merge manually. It does not deploy.
 
 Its reviewer follows [Diff Review](codex/skills/diff-review/SKILL.md), a read-only rubric adapted from picp's diff reviewer. It returns `pass`, `revise` or `escalate` with findings ranked by severity and confidence. Diff Review ships in the same plugin and can also be invoked on its own: `/ai-skills:diff-review` in Claude Code (`/diff-review` when linked locally) or `$diff-review` in Codex, followed by a PR, a diff or nothing to review the current branch.
 
